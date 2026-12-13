@@ -1,5 +1,5 @@
 ---
-name: 任务
+name: 开发任务
 about: 普通开发或文档任务
 labels: task
 ---
