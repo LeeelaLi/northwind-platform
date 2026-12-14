@@ -1,0 +1,5 @@
+---
+# Copy to vault.yml, set real values, then: ansible-vault encrypt group_vars/orders/vault.yml
+# vault.yml is git-ignored (public repo). Use only letters/digits in the password.
+# Generate one with:  openssl rand -hex 16
+vault_orders_db_password: "CHANGE_ME_hex_only"
