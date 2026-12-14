@@ -1,0 +1,6 @@
+# Documentation only. On the VM these come from Ubuntu packages (see ansible role "app"):
+#   python3-flask, python3-psycopg2, gunicorn
+# For local development on your Mac:
+Flask
+psycopg2-binary
+gunicorn
