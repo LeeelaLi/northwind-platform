@@ -1,0 +1,8 @@
+---
+firewall_ssh_sources: ["{{ mgmt_cidr }}"]
+firewall_http_sources: ["{{ mgmt_cidr }}"]
+firewall_metrics_sources: ["{{ mgmt_cidr }}"]
+fail2ban_bantime: 10m
+fail2ban_findtime: 10m
+fail2ban_maxretry: 3
+fail2ban_ignoreip: "127.0.0.1/8 ::1"

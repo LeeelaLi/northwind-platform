@@ -1,0 +1,61 @@
+---
+- name: Install ufw and fail2ban
+  ansible.builtin.apt:
+    name: [ufw, fail2ban]
+    state: present
+
+# Allow rules first, default-deny and enable last: never enable a deny policy without the SSH rule.
+- name: Allow SSH from management network
+  community.general.ufw:
+    rule: allow
+    port: "22"
+    proto: tcp
+    src: "{{ item }}"
+    comment: "ssh from mgmt"
+  loop: "{{ firewall_ssh_sources }}"
+
+- name: Allow HTTP
+  community.general.ufw:
+    rule: allow
+    port: "80"
+    proto: tcp
+    src: "{{ item }}"
+    comment: "http"
+  loop: "{{ firewall_http_sources }}"
+
+- name: Allow node_exporter metrics
+  community.general.ufw:
+    rule: allow
+    port: "9100"
+    proto: tcp
+    src: "{{ item }}"
+    comment: "node_exporter"
+  loop: "{{ firewall_metrics_sources }}"
+
+- name: Default policies
+  community.general.ufw:
+    default: "{{ item.policy }}"
+    direction: "{{ item.direction }}"
+  loop:
+    - { direction: incoming, policy: deny }
+    - { direction: outgoing, policy: allow }
+
+- name: Enable ufw
+  community.general.ufw:
+    state: enabled
+    logging: low
+
+- name: Configure fail2ban
+  ansible.builtin.template:
+    src: jail-northwind.local.j2
+    dest: /etc/fail2ban/jail.d/northwind.local
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart fail2ban
+
+- name: Ensure fail2ban is enabled and running
+  ansible.builtin.service:
+    name: fail2ban
+    state: started
+    enabled: true

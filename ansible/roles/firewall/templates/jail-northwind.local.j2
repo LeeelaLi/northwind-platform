@@ -1,0 +1,10 @@
+# Managed by Ansible
+[DEFAULT]
+bantime  = {{ fail2ban_bantime }}
+findtime = {{ fail2ban_findtime }}
+maxretry = {{ fail2ban_maxretry }}
+ignoreip = {{ fail2ban_ignoreip }}
+
+[sshd]
+enabled = true
+backend = systemd
