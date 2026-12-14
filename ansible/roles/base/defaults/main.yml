@@ -1,0 +1,20 @@
+---
+base_hostname: vm-orders-onprem-01
+base_upgrade_packages: false       # true = apt safe-upgrade on every run (slower rebuilds)
+base_packages:
+  - acl
+  - ca-certificates
+  - cron
+  - curl
+  - jq
+  - vim
+  - unzip
+  - rsync
+  - unattended-upgrades
+base_perf_tools:
+  - sysstat
+  - htop
+  - iotop
+  - stress-ng
+  - fio
+  - apache2-utils
