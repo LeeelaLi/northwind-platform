@@ -1,0 +1,9 @@
+---
+- name: Reload systemd
+  ansible.builtin.systemd:
+    daemon_reload: true
+
+- name: Restart orders-app
+  ansible.builtin.service:
+    name: orders-app
+    state: restarted
