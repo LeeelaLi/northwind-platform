@@ -1,0 +1,55 @@
+---
+- name: Create role groups
+  ansible.builtin.group:
+    name: "{{ item }}"
+    state: present
+  loop: [nw-admin, nw-ops, nw-audit]
+
+- name: Create / update accounts
+  ansible.builtin.user:
+    name: "{{ item.name }}"
+    groups: "{{ item.groups }}"
+    append: true
+    shell: /bin/bash
+    comment: "{{ item.comment }}"
+    create_home: true
+  loop: "{{ users_accounts }}"
+
+- name: Install SSH public key for each account (lab - same key for all roles)
+  ansible.posix.authorized_key:
+    user: "{{ item.name }}"
+    key: "{{ lookup('file', ssh_pubkey_file) }}"
+    state: present
+  loop: "{{ users_accounts }}"
+
+- name: Admin sudo (passwordless - lab trade-off, key-only SSH compensates)
+  ansible.builtin.copy:
+    dest: /etc/sudoers.d/90-nw-admin
+    content: |
+      # Managed by Ansible
+      %nw-admin ALL=(ALL) NOPASSWD:ALL
+    owner: root
+    group: root
+    mode: "0440"
+    validate: /usr/sbin/visudo -cf %s
+
+- name: Ops sudo (explicit commands only, no wildcards)
+  ansible.builtin.copy:
+    dest: /etc/sudoers.d/91-nw-ops
+    content: |
+      # Managed by Ansible
+      Cmnd_Alias NW_OPS = /usr/bin/systemctl status orders-app, \
+                          /usr/bin/systemctl restart orders-app, \
+                          /usr/bin/systemctl status nginx, \
+                          /usr/bin/systemctl restart nginx, \
+                          /usr/bin/systemctl reload nginx, \
+                          /usr/bin/systemctl status postgresql, \
+                          /usr/sbin/nginx -t, \
+                          /usr/sbin/ufw status verbose, \
+                          /usr/local/sbin/orders-healthcheck, \
+                          /usr/local/sbin/orders-backup
+      %nw-ops ALL=(root) NOPASSWD: NW_OPS
+    owner: root
+    group: root
+    mode: "0440"
+    validate: /usr/sbin/visudo -cf %s

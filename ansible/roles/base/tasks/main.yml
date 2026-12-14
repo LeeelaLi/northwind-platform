@@ -1,0 +1,65 @@
+---
+- name: Update apt cache
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Safe-upgrade packages (optional)
+  ansible.builtin.apt:
+    upgrade: safe
+  when: base_upgrade_packages | bool
+
+- name: Install base packages and performance tools
+  ansible.builtin.apt:
+    name: "{{ base_packages + base_perf_tools }}"
+    state: present
+
+- name: Set hostname
+  ansible.builtin.hostname:
+    name: "{{ base_hostname }}"
+
+- name: Set timezone
+  community.general.timezone:
+    name: "{{ timezone }}"
+
+- name: Persistent journald with a size cap
+  ansible.builtin.copy:
+    dest: /etc/systemd/journald.conf.d/10-northwind.conf
+    content: |
+      # Managed by Ansible
+      [Journal]
+      Storage=persistent
+      SystemMaxUse=200M
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart journald
+
+- name: Ensure journal directory exists
+  ansible.builtin.file:
+    path: /var/log/journal
+    state: directory
+    mode: "2755"
+
+- name: Enable automatic security updates (no automatic reboot)
+  ansible.builtin.copy:
+    dest: /etc/apt/apt.conf.d/20auto-upgrades
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Enable sysstat history collection (sar)
+  ansible.builtin.lineinfile:
+    path: /etc/default/sysstat
+    regexp: '^ENABLED='
+    line: 'ENABLED="true"'
+  notify: Restart sysstat
+
+- name: Ensure sysstat is enabled and running
+  ansible.builtin.service:
+    name: sysstat
+    state: started
+    enabled: true
