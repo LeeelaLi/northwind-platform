@@ -1,0 +1,6 @@
+---
+orders_app_user: orders
+orders_app_dir: /opt/orders-app
+orders_app_conf_dir: /etc/orders-app
+orders_app_workers: 2
+orders_app_version: "1.0.0"
