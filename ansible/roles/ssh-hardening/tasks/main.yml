@@ -1,0 +1,23 @@
+---
+- name: Safety check - admin has an authorized key before password login is disabled
+  ansible.builtin.stat:
+    path: "/home/{{ users_admin | default('nwadmin') }}/.ssh/authorized_keys"
+  register: admin_keys
+
+- name: Abort if the admin key is missing (prevents locking yourself out)
+  ansible.builtin.assert:
+    that:
+      - admin_keys.stat.exists
+      - admin_keys.stat.size > 0
+    fail_msg: "No authorized_keys for the admin user - run the users role first."
+
+# 00- prefix: sshd uses the FIRST value it sees, so this must sort before 50-cloud-init.conf
+- name: Deploy sshd hardening drop-in (validated with sshd -t)
+  ansible.builtin.template:
+    src: 00-northwind.conf.j2
+    dest: /etc/ssh/sshd_config.d/00-northwind.conf
+    owner: root
+    group: root
+    mode: "0644"
+    validate: /usr/sbin/sshd -t -f %s
+  notify: Reload ssh

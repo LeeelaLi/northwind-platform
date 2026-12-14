@@ -1,0 +1,3 @@
+---
+ssh_allow_groups: [nw-admin, nw-ops, nw-audit]
+ssh_max_auth_tries: 3
