@@ -1,0 +1,4 @@
+customers|500
+products|100
+orders|20000
+order_items|60000

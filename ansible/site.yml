@@ -16,7 +16,7 @@
     - { role: ssh-hardening,    tags: [ssh] }               # P1-05
     - { role: firewall,         tags: [firewall] }          # P1-05
     - { role: postgres,         tags: [postgres, db] }      # P1-08
-   # - { role: backup,           tags: [backup] }            # P1-09
+    - { role: backup,           tags: [backup] }            # P1-09
     - { role: app,              tags: [app] }               # P1-07
     - { role: nginx,            tags: [nginx] }             # P1-06
    # - { role: monitoring-agent, tags: [monitoring] }        # P1-10 / P1-11

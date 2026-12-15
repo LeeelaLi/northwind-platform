@@ -1,0 +1,53 @@
+---
+- name: Backup directory (readable by adm group, files inside stay root-only)
+  ansible.builtin.file:
+    path: "{{ backup_dir }}"
+    state: directory
+    owner: root
+    group: adm
+    mode: "0750"
+
+- name: Install backup and restore scripts
+  ansible.builtin.copy:
+    src: "{{ item.src }}"
+    dest: "/usr/local/sbin/{{ item.dest }}"
+    owner: root
+    group: root
+    mode: "0750"
+  loop:
+    - { src: orders-backup.sh,  dest: orders-backup }
+    - { src: orders-restore.sh, dest: orders-restore }
+
+- name: Schedule backups (every 3 hours)
+  ansible.builtin.cron:
+    name: "orders backup"
+    user: root
+    minute: "{{ backup_cron_minute }}"
+    hour: "{{ backup_cron_hour }}"
+    job: /usr/local/sbin/orders-backup
+
+# Only used by the rebuild flow: scripts/ops/rebuild.sh passes -e restore_dump=<file on your Mac>
+- name: Stage dump on the server for restore
+  ansible.builtin.copy:
+    src: "{{ restore_dump }}"
+    dest: "{{ backup_dir }}/restore_input.dump"
+    owner: root
+    group: root
+    mode: "0600"
+  when: restore_dump is defined
+
+- name: Restore database from dump
+  ansible.builtin.command: /usr/local/sbin/orders-restore {{ backup_dir }}/restore_input.dump
+  register: restore_result
+  when: restore_dump is defined
+
+- name: Show restore output
+  ansible.builtin.debug:
+    msg: "{{ restore_result.stdout_lines }}"
+  when: restore_dump is defined
+
+- name: Remove staged dump
+  ansible.builtin.file:
+    path: "{{ backup_dir }}/restore_input.dump"
+    state: absent
+  when: restore_dump is defined
