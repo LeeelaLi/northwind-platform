@@ -1,0 +1,38 @@
+---
+- name: Install nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+
+- name: Remove the default site
+  ansible.builtin.file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  notify: Reload nginx
+
+- name: Deploy orders reverse-proxy site
+  ansible.builtin.template:
+    src: orders.conf.j2
+    dest: /etc/nginx/sites-available/orders.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Reload nginx
+
+- name: Enable the site
+  ansible.builtin.file:
+    src: /etc/nginx/sites-available/orders.conf
+    dest: /etc/nginx/sites-enabled/orders.conf
+    state: link
+  notify: Reload nginx
+
+# Fails the play BEFORE any reload, so a broken config can never be applied by this role.
+- name: Validate nginx configuration
+  ansible.builtin.command: /usr/sbin/nginx -t
+  changed_when: false
+
+- name: Ensure nginx is enabled and running
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true

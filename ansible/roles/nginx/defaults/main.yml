@@ -1,0 +1,2 @@
+---
+nginx_upstream_port: "{{ orders_app_bind_port | default(8000) }}"
