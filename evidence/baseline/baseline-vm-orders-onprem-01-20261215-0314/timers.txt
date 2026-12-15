@@ -1,0 +1,24 @@
+# systemctl list-timers --no-pager
+NEXT                            LEFT LAST                              PASSED UNIT                                    ACTIVATES
+Tue 2026-12-15 03:20:00 GMT     5min Tue 2026-12-15 03:10:01 GMT 4min 53s ago sysstat-collect.timer                   sysstat-collect.service
+Tue 2026-12-15 03:29:54 GMT    14min Tue 2026-12-15 03:14:54 GMT    566ms ago prometheus-node-exporter-nvme.timer     prometheus-node-exporter-nvme.service
+Tue 2026-12-15 03:29:54 GMT    14min Tue 2026-12-15 03:14:54 GMT    568ms ago prometheus-node-exporter-smartmon.timer prometheus-node-exporter-smartmon.service
+Tue 2026-12-15 03:50:24 GMT    35min Tue 2026-12-15 02:29:05 GMT    45min ago fwupd-refresh.timer                     fwupd-refresh.service
+Tue 2026-12-15 06:50:30 GMT 3h 35min Mon 2026-12-14 15:55:40 GMT            - apt-daily-upgrade.timer                 apt-daily-upgrade.service
+Tue 2026-12-15 12:18:07 GMT       9h Tue 2026-12-15 00:39:04 GMT 2h 35min ago apt-daily.timer                         apt-daily.service
+Tue 2026-12-15 21:14:08 GMT      17h Mon 2026-12-14 21:14:08 GMT       6h ago update-notifier-download.timer          update-notifier-download.service
+Tue 2026-12-15 21:24:12 GMT      18h Mon 2026-12-14 21:24:12 GMT 5h 50min ago systemd-tmpfiles-clean.timer            systemd-tmpfiles-clean.service
+Tue 2026-12-15 22:59:57 GMT      19h Tue 2026-12-15 02:29:07 GMT    45min ago motd-news.timer                         motd-news.service
+Wed 2026-12-16 00:00:00 GMT      20h Tue 2026-12-15 00:00:12 GMT 3h 14min ago dpkg-db-backup.timer                    dpkg-db-backup.service
+Wed 2026-12-16 00:00:00 GMT      20h Tue 2026-12-15 00:00:12 GMT 3h 14min ago sysstat-rotate.timer                    sysstat-rotate.service
+Wed 2026-12-16 00:07:00 GMT      20h Tue 2026-12-15 00:07:02 GMT  3h 7min ago sysstat-summary.timer                   sysstat-summary.service
+Wed 2026-12-16 00:48:14 GMT      21h Tue 2026-12-15 00:21:24 GMT 2h 53min ago logrotate.timer                         logrotate.service
+Wed 2026-12-16 04:09:59 GMT      24h Tue 2026-12-15 02:29:05 GMT    45min ago man-db.timer                            man-db.service
+Sun 2026-12-20 03:10:05 GMT   4 days Mon 2026-12-14 15:55:40 GMT            - e2scrub_all.timer                       e2scrub_all.service
+Sun 2026-12-20 03:10:41 GMT   4 days Mon 2026-12-14 15:55:40 GMT            - xfs_scrub_all.timer                     xfs_scrub_all.service
+Mon 2026-12-21 00:20:49 GMT   5 days Mon 2026-12-14 15:55:40 GMT            - update-notifier-motd.timer              update-notifier-motd.service
+Mon 2026-12-21 00:31:46 GMT   5 days Mon 2026-12-14 15:55:40 GMT            - fstrim.timer                            fstrim.service
+-                                  - Tue 2026-12-15 03:14:54 GMT    567ms ago prometheus-node-exporter-apt.timer      prometheus-node-exporter-apt.service
+
+19 timers listed.
+Pass --all to see loaded but inactive timers, too.

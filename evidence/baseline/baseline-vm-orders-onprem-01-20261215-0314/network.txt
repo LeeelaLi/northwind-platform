@@ -1,0 +1,10 @@
+# ip -br a; echo; ip route
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s8           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:fe94:ed3/64 fe80::a00:27ff:fe94:ed3/64 
+enp0s9           UP             192.168.56.10/24 fd5f:ba87:e15b:dd22:a00:27ff:fe9a:be6c/64 fe80::a00:27ff:fe9a:be6c/64 
+
+default via 10.0.2.2 dev enp0s8 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev enp0s8 proto kernel scope link src 10.0.2.15 metric 100 
+10.0.2.2 dev enp0s8 proto dhcp scope link src 10.0.2.15 metric 100 
+10.0.2.3 dev enp0s8 proto dhcp scope link src 10.0.2.15 metric 100 
+192.168.56.0/24 dev enp0s9 proto kernel scope link src 192.168.56.10 

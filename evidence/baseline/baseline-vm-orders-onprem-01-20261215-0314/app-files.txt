@@ -1,0 +1,8 @@
+# ls -lR /opt/orders-app /etc/orders-app | sed "s/DB_PASSWORD=.*/DB_PASSWORD=<redacted>/"
+/etc/orders-app:
+total 4
+-rw-r----- 1 root orders 192 Dec 15 01:11 orders-app.env
+
+/opt/orders-app:
+total 4
+-rw-r----- 1 root orders 4039 Dec 15 01:11 app.py

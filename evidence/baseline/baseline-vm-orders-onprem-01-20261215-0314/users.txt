@@ -1,0 +1,8 @@
+# getent passwd | awk -F: '$3>=1000 && $3<65000'; echo; getent group nw-admin nw-ops nw-audit
+nwadmin:x:1000:1000:Platform admin:/home/nwadmin:/bin/bash
+nwops:x:1001:1004:Operations:/home/nwops:/bin/bash
+nwaudit:x:1002:1005:Read-only audit:/home/nwaudit:/bin/bash
+
+nw-admin:x:1001:nwadmin
+nw-ops:x:1002:nwops
+nw-audit:x:1003:nwaudit

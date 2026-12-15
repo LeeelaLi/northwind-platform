@@ -1,0 +1,8 @@
+# timedatectl
+               Local time: Tue 2026-12-15 03:14:54 GMT
+           Universal time: Tue 2026-12-15 03:14:54 UTC
+                 RTC time: Tue 2026-12-15 08:30:16
+                Time zone: Europe/London (GMT, +0000)
+System clock synchronized: no
+              NTP service: active
+          RTC in local TZ: no

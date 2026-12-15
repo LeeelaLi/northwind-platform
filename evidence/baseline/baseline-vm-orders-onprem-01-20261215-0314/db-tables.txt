@@ -1,0 +1,9 @@
+# sudo -u postgres psql -d orders -c "SELECT relname, n_live_tup FROM pg_stat_user_tables ORDER BY relname"
+   relname   | n_live_tup 
+-------------+------------
+ customers   |        500
+ order_items |      60000
+ orders      |      20000
+ products    |        100
+(4 rows)
+
