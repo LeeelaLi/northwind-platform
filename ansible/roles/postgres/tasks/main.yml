@@ -49,6 +49,14 @@
   become_user: postgres
   no_log: true
 
+- name: Ensure orders-db directory exists
+  ansible.builtin.file:
+    path: /usr/local/share/orders-db
+    state: directory
+    owner: root      # 如果需要特定用户（如 postgres），请替换此处
+    group: root
+    mode: '0755'
+
 - name: Install SQL files
   ansible.builtin.copy:
     src: "{{ playbook_dir }}/../app/db/{{ item }}"
