@@ -1,0 +1,19 @@
+# df -hT; echo; lsblk -f
+Filesystem     Type      Size  Used Avail Use% Mounted on
+tmpfs          tmpfs     676M  1.1M  675M   1% /run
+/dev/sda2      ext4       24G  4.5G   18G  21% /
+tmpfs          tmpfs     1.7G  1.1M  1.7G   1% /dev/shm
+efivarfs       efivarfs  256K  5.6K  251K   3% /sys/firmware/efi/efivars
+tmpfs          tmpfs     1.7G  508K  1.7G   1% /tmp
+none           tmpfs     1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+/dev/sda1      vfat      1.1G  6.6M  1.1G   1% /boot/efi
+none           tmpfs     1.0M     0  1.0M   0% /run/credentials/systemd-networkd.service
+none           tmpfs     1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs          tmpfs     338M  8.0K  338M   1% /run/user/1000
+none           tmpfs     1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+
+NAME   FSTYPE FSVER LABEL UUID                                 FSAVAIL FSUSE% MOUNTPOINTS
+sda                                                                           
+├─sda1 vfat   FAT32       FDED-454D                                 1G     1% /boot/efi
+└─sda2 ext4   1.0         c8285698-b79c-443a-8de1-47dfd339f621   17.7G    19% /
+sr0                                                                           

@@ -1,0 +1,12 @@
+# ufw status verbose
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    192.168.56.0/24            # ssh from mgmt
+80/tcp                     ALLOW IN    192.168.56.0/24            # http
+9100/tcp                   ALLOW IN    192.168.56.0/24            # node_exporter
+

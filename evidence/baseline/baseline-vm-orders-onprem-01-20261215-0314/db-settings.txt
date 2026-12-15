@@ -1,0 +1,11 @@
+# sudo -u postgres psql -d orders -c "SELECT name, setting, unit FROM pg_settings WHERE name IN ('shared_buffers','work_mem','max_connections','effective_cache_size','listen_addresses','server_version')"
+         name         |               setting               | unit 
+----------------------+-------------------------------------+------
+ effective_cache_size | 262144                              | 8kB
+ listen_addresses     | 127.0.0.1                           | 
+ max_connections      | 100                                 | 
+ server_version       | 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1) | 
+ shared_buffers       | 65536                               | 8kB
+ work_mem             | 8192                                | kB
+(6 rows)
+

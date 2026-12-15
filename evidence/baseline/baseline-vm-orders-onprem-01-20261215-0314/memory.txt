@@ -1,0 +1,5 @@
+# free -m; echo; swapon --show
+               total        used        free      shared  buff/cache   available
+Mem:            3378         714        1317          64        1597        2664
+Swap:              0           0           0
+

@@ -1,0 +1,16 @@
+# ss -tulpn
+Netid State  Recv-Q Send-Q                     Local Address:Port Peer Address:PortProcess                                                                                     
+udp   UNCONN 0      0                             127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=473,fd=18))                                                  
+udp   UNCONN 0      0                          127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=473,fd=16))                                                  
+udp   UNCONN 0      0                       10.0.2.15%enp0s8:68        0.0.0.0:*    users:(("systemd-network",pid=726,fd=31))                                                  
+udp   UNCONN 0      0                              127.0.0.1:323       0.0.0.0:*    users:(("chronyd",pid=950,fd=4))                                                           
+udp   UNCONN 0      0                                  [::1]:323          [::]:*    users:(("chronyd",pid=950,fd=5))                                                           
+udp   UNCONN 0      0      [fe80::a00:27ff:fe9a:be6c]%enp0s9:546          [::]:*    users:(("systemd-network",pid=726,fd=38))                                                  
+tcp   LISTEN 0      4096                          127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=473,fd=19))                                                  
+tcp   LISTEN 0      4096                       127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=473,fd=17))                                                  
+tcp   LISTEN 0      200                            127.0.0.1:5432      0.0.0.0:*    users:(("postgres",pid=23276,fd=6))                                                        
+tcp   LISTEN 0      2048                           127.0.0.1:8000      0.0.0.0:*    users:(("gunicorn",pid=37534,fd=5),("gunicorn",pid=37533,fd=5),("gunicorn",pid=37525,fd=5))
+tcp   LISTEN 0      4096                             0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=1297,fd=3),("systemd",pid=1,fd=232))                                    
+tcp   LISTEN 0      511                              0.0.0.0:80        0.0.0.0:*    users:(("nginx",pid=34659,fd=5),("nginx",pid=34658,fd=5),("nginx",pid=30126,fd=5))         
+tcp   LISTEN 0      4096                       192.168.56.10:9100      0.0.0.0:*    users:(("prometheus-node",pid=44193,fd=3))                                                 
+tcp   LISTEN 0      4096                                [::]:22           [::]:*    users:(("sshd",pid=1297,fd=4),("systemd",pid=1,fd=233))                                    

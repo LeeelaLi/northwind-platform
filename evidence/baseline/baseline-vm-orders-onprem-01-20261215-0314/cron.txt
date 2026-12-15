@@ -1,0 +1,16 @@
+# crontab -l -u root; ls -l /etc/cron.d /etc/cron.daily
+#Ansible: orders backup
+15 */3 * * * /usr/local/sbin/orders-backup
+#Ansible: orders healthcheck
+*/5 * * * * /usr/local/sbin/orders-healthcheck --quiet >> /var/log/orders-healthcheck.log 2>&1
+/etc/cron.d:
+total 4
+-rw-r--r-- 1 root root 188 Feb 13  2026 e2scrub_all
+
+/etc/cron.daily:
+total 20
+-rwxr-xr-x 1 root root  376 Jul  3 12:16 apport
+-rwxr-xr-x 1 root root 1478 Apr  7  2026 apt-compat
+-rwxr-xr-x 1 root root  123 Dec 16  2025 dpkg
+-rwxr-xr-x 1 root root  377 Dec  6  2025 logrotate
+-rwxr-xr-x 1 root root 1395 May  2  2025 man-db
