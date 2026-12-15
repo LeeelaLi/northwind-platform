@@ -1,0 +1,24 @@
+# Managed by Ansible
+[Unit]
+Description=Northwind orders-app (gunicorn)
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User={{ orders_app_user }}
+Group={{ orders_app_user }}
+WorkingDirectory={{ orders_app_dir }}
+EnvironmentFile={{ orders_app_conf_dir }}/orders-app.env
+LogsDirectory=orders-app
+ExecStart=/usr/bin/gunicorn --workers {{ orders_app_workers }} --bind 127.0.0.1:{{ orders_app_bind_port }} --timeout 30 --access-logfile /var/log/orders-app/access.log --error-logfile /var/log/orders-app/error.log app:app
+ExecReload=/bin/kill -s HUP $MAINPID
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
