@@ -1,0 +1,62 @@
+---
+- name: Install node_exporter (Ubuntu package)
+  ansible.builtin.apt:
+    name: prometheus-node-exporter
+    state: present
+
+- name: Textfile collector directory (backup metrics land here)
+  ansible.builtin.file:
+    path: "{{ node_exporter_textfile_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Configure node_exporter (bind to the management address only)
+  ansible.builtin.copy:
+    dest: /etc/default/prometheus-node-exporter
+    content: |
+      # Managed by Ansible
+      ARGS="--web.listen-address={{ node_exporter_listen }} --collector.textfile.directory={{ node_exporter_textfile_dir }}"
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart node_exporter
+
+- name: Ensure node_exporter is enabled and running
+  ansible.builtin.service:
+    name: prometheus-node-exporter
+    state: started
+    enabled: true
+
+- name: Install health check script
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../scripts/ops/healthcheck.sh"
+    dest: /usr/local/sbin/orders-healthcheck
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Run health check every 5 minutes (non-OK lines only)
+  ansible.builtin.cron:
+    name: "orders healthcheck"
+    user: root
+    minute: "*/5"
+    job: "/usr/local/sbin/orders-healthcheck --quiet >> /var/log/orders-healthcheck.log 2>&1"
+
+- name: logrotate for ops logs
+  ansible.builtin.copy:
+    dest: /etc/logrotate.d/orders-ops
+    content: |
+      # Managed by Ansible
+      /var/log/orders-healthcheck.log /var/log/orders-backup.log {
+          weekly
+          rotate 8
+          compress
+          missingok
+          notifempty
+          create 0640 root adm
+      }
+    owner: root
+    group: root
+    mode: "0644"
