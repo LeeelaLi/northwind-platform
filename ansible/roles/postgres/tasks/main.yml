@@ -53,7 +53,7 @@
   ansible.builtin.file:
     path: /usr/local/share/orders-db
     state: directory
-    owner: root      # 如果需要特定用户（如 postgres），请替换此处
+    owner: root
     group: root
     mode: '0755'
 
