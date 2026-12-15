@@ -1,0 +1,7 @@
+---
+orders_db_seed: true               # false when restoring from a dump
+pg_shared_buffers: 512MB
+pg_effective_cache_size: 2GB
+pg_work_mem: 8MB
+pg_max_connections: 100
+pg_slow_query_ms: 500

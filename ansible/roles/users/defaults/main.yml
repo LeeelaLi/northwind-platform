@@ -1,0 +1,7 @@
+---
+users_admin: nwadmin
+# role: admin = full sudo | ops = restart services + read logs | audit = read-only (no sudo)
+users_accounts:
+  - { name: nwadmin, groups: "nw-admin,sudo",                  comment: "Platform admin" }
+  - { name: nwops,   groups: "nw-ops,adm,systemd-journal",      comment: "Operations" }
+  - { name: nwaudit, groups: "nw-audit,adm,systemd-journal",    comment: "Read-only audit" }

@@ -43,7 +43,23 @@ terraform.rc
 # Uncomment the line below if you want to ignore planout files.
 # planout
 !example.tfvars
-.env
+
+# secrets / state (public repo: never commit these)
+.vault_pass
 *.pem
 *.key
+id_*
 id_rsa*
+.env
+ansible/group_vars/**/vault.yml
+ansible/*.retry
+# local backups pulled from the VM
+northwind-backups/
+*.dump
+# python / editor
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.DS_Store
+**/.DS_Store
