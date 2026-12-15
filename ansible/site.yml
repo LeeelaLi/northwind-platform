@@ -6,9 +6,9 @@
     - name: Refuse to run on unsupported OS
       ansible.builtin.assert:
         that:
-          - ansible_distribution == 'Ubuntu'
-          - ansible_distribution_version is version('24.04', '>=')
-        fail_msg: "Expected Ubuntu 24.04+ (LTS), got {{ ansible_distribution }} {{ ansible_distribution_version }}"
+          - ansible_facts["distribution"] == 'Ubuntu'
+          - ansible_facts["distribution_version"] is version('26.04', '>=')
+        fail_msg: "Expected Ubuntu 26.04+ (LTS), got {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}"
       tags: always
   roles:
     - { role: base,             tags: [base] }              # P1-04
@@ -16,7 +16,7 @@
     - { role: ssh-hardening,    tags: [ssh] }               # P1-05
     - { role: firewall,         tags: [firewall] }          # P1-05
     - { role: postgres,         tags: [postgres, db] }      # P1-08
-    - { role: backup,           tags: [backup] }            # P1-09
+   # - { role: backup,           tags: [backup] }            # P1-09
     - { role: app,              tags: [app] }               # P1-07
-    - { role: nginx,            tags: [nginx] }             # P1-06
-    - { role: monitoring-agent, tags: [monitoring] }        # P1-10 / P1-11
+   # - { role: nginx,            tags: [nginx] }             # P1-06
+   # - { role: monitoring-agent, tags: [monitoring] }        # P1-10 / P1-11
