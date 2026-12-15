@@ -9,9 +9,9 @@ LOG=/var/log/orders-backup.log
 PROM_DIR=/var/lib/prometheus/node-exporter
 
 exec >>"$LOG" 2>&1
-trap 'echo "[$(date -Is)] backup FAILED (line $LINENO)"' ERR
+trap 'echo "[$(date '+%Y-%m-%dT%H:%M:%S%z')] backup FAILED (line $LINENO)"' ERR
 
-echo "[$(date -Is)] backup start"
+echo "[$(date '+%Y-%m-%dT%H:%M:%S%z')] backup start"
 START=$(date +%s)
 TS=$(date +%Y%m%d_%H%M%S)
 umask 077
@@ -20,10 +20,10 @@ mkdir -p "$BACKUP_DIR"
 DUMP="$BACKUP_DIR/orders_${TS}.dump"
 FILES="$BACKUP_DIR/files_${TS}.tar.gz"
 
-runuser -u postgres -- pg_dump -Fc --dbname=orders > "$DUMP.tmp"
+sudo -u postgres pg_dump -Fc --dbname=orders > "$DUMP.tmp"
 mv "$DUMP.tmp" "$DUMP"
 # verify the archive is readable
-runuser -u postgres -- pg_restore --list < "$DUMP" > /dev/null
+sudo -u postgres pg_restore --list < "$DUMP" > /dev/null
 
 tar --warning=no-file-changed -czf "$FILES" -C / \
   etc/nginx etc/orders-app opt/orders-app etc/ssh/sshd_config.d etc/fail2ban/jail.d etc/netplan
@@ -48,4 +48,4 @@ if [[ -d "$PROM_DIR" ]]; then
   mv "$PROM_DIR/orders_backup.prom.$$" "$PROM_DIR/orders_backup.prom"
 fi
 
-echo "[$(date -Is)] backup ok: $(basename "$DUMP") ($(stat -c %s "$DUMP") bytes) in $((NOW - START))s"
+echo "[$(date '+%Y-%m-%dT%H:%M:%S%z')] backup ok: $(basename "$DUMP") ($(stat -c %s "$DUMP") bytes) in $((NOW - START))s"
