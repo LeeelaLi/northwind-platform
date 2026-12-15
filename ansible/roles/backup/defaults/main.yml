@@ -1,0 +1,6 @@
+---
+backup_dir: /var/backups/orders
+backup_retention_days: 7
+# RPO is 4h: dump every 3h so worst-case data loss stays inside the objective.
+backup_cron_minute: "15"
+backup_cron_hour: "*/3"
