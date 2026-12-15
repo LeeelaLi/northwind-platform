@@ -1,0 +1,95 @@
+---
+- name: Install PostgreSQL and the Python driver used by Ansible modules
+  ansible.builtin.apt:
+    name: [postgresql, postgresql-contrib, python3-psycopg2]
+    state: present
+
+- name: Detect installed PostgreSQL major version
+  ansible.builtin.shell: set -o pipefail; ls /etc/postgresql | sort -V | tail -n1
+  args:
+    executable: /bin/bash
+  register: pg_version_out
+  changed_when: false
+
+- name: Remember PostgreSQL version
+  ansible.builtin.set_fact:
+    pg_version: "{{ pg_version_out.stdout }}"
+
+- name: Deploy Northwind tuning drop-in (localhost only)
+  ansible.builtin.template:
+    src: 90-northwind.conf.j2
+    dest: "/etc/postgresql/{{ pg_version }}/main/conf.d/90-northwind.conf"
+    owner: postgres
+    group: postgres
+    mode: "0644"
+  notify: Restart postgresql
+
+- name: Ensure PostgreSQL is enabled and running
+  ansible.builtin.service:
+    name: postgresql
+    state: started
+    enabled: true
+
+- name: Apply config changes now
+  ansible.builtin.meta: flush_handlers
+
+- name: Create database
+  community.postgresql.postgresql_db:
+    name: "{{ orders_db_name }}"
+    encoding: UTF8
+  become: true
+  become_user: postgres
+
+- name: Create application role (read-only grants applied below)
+  community.postgresql.postgresql_user:
+    name: "{{ orders_db_user }}"
+    password: "{{ vault_orders_db_password }}"
+    encrypted: true
+  become: true
+  become_user: postgres
+  no_log: true
+
+- name: Install SQL files
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../app/db/{{ item }}"
+    dest: "/usr/local/share/orders-db/{{ item }}"
+    owner: root
+    group: root
+    mode: "0644"
+  loop: [schema.sql, seed.sql, grants.sql]
+  tags: [schema]
+
+- name: Check whether the schema already exists
+  ansible.builtin.command: psql -d {{ orders_db_name }} -Atc "SELECT to_regclass('public.orders')"
+  become: true
+  become_user: postgres
+  register: schema_check
+  changed_when: false
+  tags: [schema]
+
+- name: Create schema (fresh database only)
+  ansible.builtin.command: psql -v ON_ERROR_STOP=1 -d {{ orders_db_name }} -f /usr/local/share/orders-db/schema.sql
+  become: true
+  become_user: postgres
+  when:
+    - restore_dump is not defined
+    - schema_check.stdout == ''
+  tags: [schema]
+
+- name: Load seed data (guarded inside the SQL, safe to repeat)
+  ansible.builtin.command: psql -v ON_ERROR_STOP=1 -d {{ orders_db_name }} -f /usr/local/share/orders-db/seed.sql
+  become: true
+  become_user: postgres
+  when:
+    - restore_dump is not defined
+    - orders_db_seed | bool
+  changed_when: schema_check.stdout == ''
+  tags: [schema]
+
+- name: Apply read-only grants for the app account
+  ansible.builtin.command: psql -v ON_ERROR_STOP=1 -d {{ orders_db_name }} -f /usr/local/share/orders-db/grants.sql
+  become: true
+  become_user: postgres
+  when: restore_dump is not defined
+  changed_when: false
+  tags: [schema]
